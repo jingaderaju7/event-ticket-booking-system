@@ -1,3 +1,12 @@
+## Live Demo
+
+- **Frontend (Vercel):** https://event-ticket-booking-system-flame.vercel.app
+- **Backend API (Render + PostgreSQL):** https://eventpass-api-rh56.onrender.com
+- **Demo Admin:** `admin` / `AdminPass123!`
+- **Demo User:** `demo_user` / `UserPass123!`
+
+> *Note: The backend is hosted on Render's free tier, so the very first request after 15 minutes of inactivity may take ~30–50 seconds to wake up.*
+
 # EventPass — Event Ticket Booking System
 
 A full-stack **Event Ticket Booking System** built with **Django**, **Django REST Framework**, **SimpleJWT**, and a **React + Vite + Tailwind CSS** single-page application. Developed using strict **Red–Green–Refactor TDD**, a **SOLID service layer**, and **transactional concurrency safety** (`transaction.atomic()` + `select_for_update()`).
