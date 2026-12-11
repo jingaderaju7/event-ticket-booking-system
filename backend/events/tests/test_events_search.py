@@ -2,10 +2,8 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-from django.contrib.auth import get_user_model
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.test import APIClient
 
 from events.models import Event
 
@@ -26,28 +24,6 @@ def _assert_invalid_param_error(data, param_name):
     assert any(
         kw in text for kw in (param_name.lower(), "invalid", "valid", "format", "number", "date")
     ), f"Expected clear error message for '{param_name}', got: {data}"
-
-
-@pytest.fixture
-def api_client():
-    return APIClient()
-
-
-@pytest.fixture
-def regular_user():
-    User = get_user_model()
-    return User.objects.create_user(
-        username="searchuser",
-        email="searchuser@example.com",
-        password="SearchPassword123!",
-    )
-
-
-@pytest.fixture
-def auth_client(regular_user):
-    client = APIClient()
-    client.force_authenticate(user=regular_user)
-    return client
 
 
 @pytest.fixture
@@ -112,8 +88,8 @@ class TestEventSearchAuth:
 
 class TestEventSearchFilters:
     @pytest.mark.parametrize("query_name", ["rock", "ROCK", "Fest"])
-    def test_search_by_name_case_insensitive_partial(self, auth_client, sample_events, query_name):
-        response = auth_client.get(SEARCH_URL, {"name": query_name})
+    def test_search_by_name_case_insensitive_partial(self, user_client, sample_events, query_name):
+        response = user_client.get(SEARCH_URL, {"name": query_name})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -121,8 +97,8 @@ class TestEventSearchFilters:
         assert returned_codes == [sample_events["rock"].event_code]
 
     @pytest.mark.parametrize("query_venue", ["arena", "ARENA", "blue note"])
-    def test_search_by_venue_case_insensitive_partial(self, auth_client, sample_events, query_venue):
-        response = auth_client.get(SEARCH_URL, {"venue": query_venue})
+    def test_search_by_venue_case_insensitive_partial(self, user_client, sample_events, query_venue):
+        response = user_client.get(SEARCH_URL, {"venue": query_venue})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -136,8 +112,8 @@ class TestEventSearchFilters:
             }
 
     @pytest.mark.parametrize("category_query", ["concert", "CONCERT", "Concert"])
-    def test_filter_by_category_case_insensitive(self, auth_client, sample_events, category_query):
-        response = auth_client.get(SEARCH_URL, {"category": category_query})
+    def test_filter_by_category_case_insensitive(self, user_client, sample_events, category_query):
+        response = user_client.get(SEARCH_URL, {"category": category_query})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -147,9 +123,9 @@ class TestEventSearchFilters:
             sample_events["jazz"].event_code,
         }
 
-    def test_filter_by_start_date_only(self, auth_client, sample_events):
+    def test_filter_by_start_date_only(self, user_client, sample_events):
         start_date = sample_events["tech"].date_time.date().isoformat()
-        response = auth_client.get(SEARCH_URL, {"start_date": start_date})
+        response = user_client.get(SEARCH_URL, {"start_date": start_date})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -160,9 +136,9 @@ class TestEventSearchFilters:
             sample_events["hamlet"].event_code,
         }
 
-    def test_filter_by_end_date_only(self, auth_client, sample_events):
+    def test_filter_by_end_date_only(self, user_client, sample_events):
         end_date = sample_events["jazz"].date_time.date().isoformat()
-        response = auth_client.get(SEARCH_URL, {"end_date": end_date})
+        response = user_client.get(SEARCH_URL, {"end_date": end_date})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -172,11 +148,11 @@ class TestEventSearchFilters:
             sample_events["jazz"].event_code,
         }
 
-    def test_filter_by_date_range_start_and_end(self, auth_client, sample_events):
+    def test_filter_by_date_range_start_and_end(self, user_client, sample_events):
         start_date = sample_events["jazz"].date_time.date().isoformat()
         end_date = sample_events["finals"].date_time.date().isoformat()
 
-        response = auth_client.get(
+        response = user_client.get(
             SEARCH_URL,
             {"start_date": start_date, "end_date": end_date},
         )
@@ -190,8 +166,8 @@ class TestEventSearchFilters:
             sample_events["finals"].event_code,
         }
 
-    def test_filter_by_min_price_only(self, auth_client, sample_events):
-        response = auth_client.get(SEARCH_URL, {"min_price": "120.00"})
+    def test_filter_by_min_price_only(self, user_client, sample_events):
+        response = user_client.get(SEARCH_URL, {"min_price": "120.00"})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -201,8 +177,8 @@ class TestEventSearchFilters:
             sample_events["tech"].event_code,
         }
 
-    def test_filter_by_max_price_only(self, auth_client, sample_events):
-        response = auth_client.get(SEARCH_URL, {"max_price": "60.00"})
+    def test_filter_by_max_price_only(self, user_client, sample_events):
+        response = user_client.get(SEARCH_URL, {"max_price": "60.00"})
 
         assert response.status_code == status.HTTP_200_OK
         results = _extract_results(response.data)
@@ -212,8 +188,8 @@ class TestEventSearchFilters:
             sample_events["hamlet"].event_code,
         }
 
-    def test_filter_by_price_range_min_and_max(self, auth_client, sample_events):
-        response = auth_client.get(
+    def test_filter_by_price_range_min_and_max(self, user_client, sample_events):
+        response = user_client.get(
             SEARCH_URL,
             {"min_price": "60.00", "max_price": "120.00"},
         )
@@ -227,8 +203,8 @@ class TestEventSearchFilters:
             sample_events["finals"].event_code,
         }
 
-    def test_combine_multiple_filters(self, auth_client, sample_events):
-        response = auth_client.get(
+    def test_combine_multiple_filters(self, user_client, sample_events):
+        response = user_client.get(
             SEARCH_URL,
             {
                 "category": "CONCERT",
@@ -243,8 +219,8 @@ class TestEventSearchFilters:
         returned_codes = [item["event_code"] for item in results]
         assert returned_codes == [sample_events["jazz"].event_code]
 
-    def test_no_matching_events_returns_empty_list(self, auth_client, sample_events):
-        response = auth_client.get(
+    def test_no_matching_events_returns_empty_list(self, user_client, sample_events):
+        response = user_client.get(
             SEARCH_URL,
             {"name": "NonExistentEventXYZ", "min_price": "9999"},
         )
@@ -266,9 +242,9 @@ class TestEventSearchValidation:
         ],
     )
     def test_invalid_date_or_price_params_return_400(
-        self, auth_client, sample_events, param_name, bad_value
+        self, user_client, sample_events, param_name, bad_value
     ):
-        response = auth_client.get(SEARCH_URL, {param_name: bad_value})
+        response = user_client.get(SEARCH_URL, {param_name: bad_value})
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         _assert_invalid_param_error(response.data, param_name)
