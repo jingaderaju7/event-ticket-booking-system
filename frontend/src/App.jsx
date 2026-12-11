@@ -2,7 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
+import EventsDashboard from "./pages/EventsDashboard";
 import LoginPage from "./pages/LoginPage";
+import MyBookingsPage from "./pages/MyBookingsPage";
 import RegisterPage from "./pages/RegisterPage";
 
 function PlaceholderPage({ title, description }) {
@@ -27,24 +29,8 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
 
             <Route element={<ProtectedRoute />}>
-              <Route
-                path="/"
-                element={
-                  <PlaceholderPage
-                    title="Upcoming Events"
-                    description="Browse and book upcoming events."
-                  />
-                }
-              />
-              <Route
-                path="/my-bookings"
-                element={
-                  <PlaceholderPage
-                    title="My Bookings"
-                    description="View and manage your confirmed and cancelled bookings."
-                  />
-                }
-              />
+              <Route path="/" element={<EventsDashboard />} />
+              <Route path="/my-bookings" element={<MyBookingsPage />} />
             </Route>
 
             <Route element={<ProtectedRoute requireAdmin />}>
