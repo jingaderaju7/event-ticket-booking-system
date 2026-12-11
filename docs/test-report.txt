@@ -1,0 +1,152 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0 -- D:\event-ticket-booking-system\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+django: version: 6.1.4, settings: config.settings (from ini)
+rootdir: D:\event-ticket-booking-system\backend
+configfile: pytest.ini
+plugins: cov-7.1.0, django-4.14.0
+collecting ... collected 95 items
+
+accounts/tests/test_auth.py::TestRegister::test_register_new_regular_user_returns_201_without_password PASSED [  1%]
+accounts/tests/test_auth.py::TestRegister::test_register_duplicate_username_returns_400 PASSED [  2%]
+accounts/tests/test_auth.py::TestRegister::test_register_duplicate_email_returns_400 PASSED [  3%]
+accounts/tests/test_auth.py::TestRegister::test_register_missing_required_field_returns_400[username] PASSED [  4%]
+accounts/tests/test_auth.py::TestRegister::test_register_missing_required_field_returns_400[email] PASSED [  5%]
+accounts/tests/test_auth.py::TestRegister::test_register_missing_required_field_returns_400[password] PASSED [  6%]
+accounts/tests/test_auth.py::TestRegister::test_register_weak_or_short_password_returns_400[123] PASSED [  7%]
+accounts/tests/test_auth.py::TestRegister::test_register_weak_or_short_password_returns_400[short] PASSED [  8%]
+accounts/tests/test_auth.py::TestRegister::test_register_weak_or_short_password_returns_400[password] PASSED [  9%]
+accounts/tests/test_auth.py::TestRegister::test_register_cannot_self_escalate_to_admin PASSED [ 10%]
+accounts/tests/test_auth.py::TestLogin::test_login_regular_user_returns_tokens_and_user_info PASSED [ 11%]
+accounts/tests/test_auth.py::TestLogin::test_login_admin_user_returns_role_admin PASSED [ 12%]
+accounts/tests/test_auth.py::TestLogin::test_login_invalid_password_returns_401 PASSED [ 13%]
+accounts/tests/test_auth.py::TestLogin::test_login_nonexistent_user_returns_401 PASSED [ 14%]
+accounts/tests/test_auth.py::TestJWTProtection::test_valid_jwt_access_token_authenticates_events_endpoint PASSED [ 15%]
+accounts/tests/test_auth.py::TestJWTProtection::test_invalid_bearer_token_returns_401_on_events[Bearer invalid.jwt.token] PASSED [ 16%]
+accounts/tests/test_auth.py::TestJWTProtection::test_invalid_bearer_token_returns_401_on_events[Bearer not-a-valid-token] PASSED [ 17%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_unauthenticated_book_returns_401 PASSED [ 18%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_authenticated_user_books_valid_tickets PASSED [ 20%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_booking_exact_remaining_seats_leaves_zero PASSED [ 21%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_booking_preserves_price_snapshot_when_event_price_changes PASSED [ 22%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload0] PASSED [ 23%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload1] PASSED [ 24%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload2] PASSED [ 25%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload3] PASSED [ 26%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload4] PASSED [ 27%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload5] PASSED [ 28%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_invalid_ticket_counts_rejected_with_400[payload6] PASSED [ 29%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_booking_more_tickets_than_available_rejected_with_400 PASSED [ 30%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_booking_past_event_rejected_with_400 PASSED [ 31%]
+bookings/tests/test_booking_and_seats.py::TestBookTickets::test_booking_nonexistent_event_returns_404 PASSED [ 32%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_unauthenticated_add_seats_returns_401 PASSED [ 33%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_regular_user_add_seats_returns_403 PASSED [ 34%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_admin_can_add_seats_returns_200 PASSED [ 35%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload0] PASSED [ 36%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload1] PASSED [ 37%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload2] PASSED [ 38%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload3] PASSED [ 40%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload4] PASSED [ 41%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload5] PASSED [ 42%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_invalid_seat_counts_rejected_with_400[payload6] PASSED [ 43%]
+bookings/tests/test_booking_and_seats.py::TestAddSeats::test_add_seats_nonexistent_event_returns_404 PASSED [ 44%]
+bookings/tests/test_my_bookings_and_cancel.py::TestMyBookings::test_unauthenticated_my_bookings_returns_401 PASSED [ 45%]
+bookings/tests/test_my_bookings_and_cancel.py::TestMyBookings::test_returns_only_own_bookings_ordered_newest_first_with_fields PASSED [ 46%]
+bookings/tests/test_my_bookings_and_cancel.py::TestMyBookings::test_user_with_no_bookings_returns_empty_list PASSED [ 47%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_unauthenticated_cancel_returns_401 PASSED [ 48%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_owner_cancels_confirmed_upcoming_booking_restores_seats PASSED [ 49%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_other_user_cannot_cancel_another_users_booking PASSED [ 50%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_admin_who_did_not_make_booking_gets_403 PASSED [ 51%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_cannot_cancel_booking_after_event_started PASSED [ 52%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_cannot_cancel_already_cancelled_booking_twice PASSED [ 53%]
+bookings/tests/test_my_bookings_and_cancel.py::TestCancelBooking::test_cancel_nonexistent_booking_returns_404 PASSED [ 54%]
+events/tests/test_events_crud.py::TestEventsUnauthenticated::test_get_events_unauthenticated_returns_401 PASSED [ 55%]
+events/tests/test_events_crud.py::TestEventsUnauthenticated::test_post_events_unauthenticated_returns_401 PASSED [ 56%]
+events/tests/test_events_crud.py::TestEventsUnauthenticated::test_put_event_unauthenticated_returns_401 PASSED [ 57%]
+events/tests/test_events_crud.py::TestEventsUnauthenticated::test_delete_event_unauthenticated_returns_401 PASSED [ 58%]
+events/tests/test_events_crud.py::TestCreateEvent::test_admin_can_create_event_for_all_valid_categories[concert] PASSED [ 60%]
+events/tests/test_events_crud.py::TestCreateEvent::test_admin_can_create_event_for_all_valid_categories[conference] PASSED [ 61%]
+events/tests/test_events_crud.py::TestCreateEvent::test_admin_can_create_event_for_all_valid_categories[sports] PASSED [ 62%]
+events/tests/test_events_crud.py::TestCreateEvent::test_admin_can_create_event_for_all_valid_categories[theatre] PASSED [ 63%]
+events/tests/test_events_crud.py::TestCreateEvent::test_regular_user_cannot_create_event PASSED [ 64%]
+events/tests/test_events_crud.py::TestCreateEvent::test_create_event_with_duplicate_event_code_returns_400 PASSED [ 65%]
+events/tests/test_events_crud.py::TestCreateEvent::test_create_event_with_invalid_category_returns_400 PASSED [ 66%]
+events/tests/test_events_crud.py::TestListEvents::test_regular_user_can_list_upcoming_events_excluding_past PASSED [ 67%]
+events/tests/test_events_crud.py::TestListEvents::test_admin_can_list_upcoming_events_excluding_past PASSED [ 68%]
+events/tests/test_events_crud.py::TestUpdateEvent::test_admin_can_update_event_keeping_own_event_code PASSED [ 69%]
+events/tests/test_events_crud.py::TestUpdateEvent::test_admin_can_update_event_to_new_unique_event_code PASSED [ 70%]
+events/tests/test_events_crud.py::TestUpdateEvent::test_admin_cannot_update_event_to_another_events_code PASSED [ 71%]
+events/tests/test_events_crud.py::TestUpdateEvent::test_regular_user_cannot_update_event PASSED [ 72%]
+events/tests/test_events_crud.py::TestDeleteEvent::test_admin_can_delete_event PASSED [ 73%]
+events/tests/test_events_crud.py::TestDeleteEvent::test_regular_user_cannot_delete_event PASSED [ 74%]
+events/tests/test_events_crud.py::TestDeleteEvent::test_delete_event_raising_protected_error_returns_400 PASSED [ 75%]
+events/tests/test_events_search.py::TestEventSearchAuth::test_unauthenticated_search_returns_401 PASSED [ 76%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_name_case_insensitive_partial[rock] PASSED [ 77%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_name_case_insensitive_partial[ROCK] PASSED [ 78%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_name_case_insensitive_partial[Fest] PASSED [ 80%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_venue_case_insensitive_partial[arena] PASSED [ 81%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_venue_case_insensitive_partial[ARENA] PASSED [ 82%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_search_by_venue_case_insensitive_partial[blue note] PASSED [ 83%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_category_case_insensitive[concert] PASSED [ 84%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_category_case_insensitive[CONCERT] PASSED [ 85%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_category_case_insensitive[Concert] PASSED [ 86%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_start_date_only PASSED [ 87%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_end_date_only PASSED [ 88%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_date_range_start_and_end PASSED [ 89%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_min_price_only PASSED [ 90%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_max_price_only PASSED [ 91%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_filter_by_price_range_min_and_max PASSED [ 92%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_combine_multiple_filters PASSED [ 93%]
+events/tests/test_events_search.py::TestEventSearchFilters::test_no_matching_events_returns_empty_list PASSED [ 94%]
+events/tests/test_events_search.py::TestEventSearchValidation::test_invalid_date_or_price_params_return_400[start_date-not-a-date] PASSED [ 95%]
+events/tests/test_events_search.py::TestEventSearchValidation::test_invalid_date_or_price_params_return_400[start_date-2026-99-99] PASSED [ 96%]
+events/tests/test_events_search.py::TestEventSearchValidation::test_invalid_date_or_price_params_return_400[end_date-invalid-date] PASSED [ 97%]
+events/tests/test_events_search.py::TestEventSearchValidation::test_invalid_date_or_price_params_return_400[min_price-abc] PASSED [ 98%]
+events/tests/test_events_search.py::TestEventSearchValidation::test_invalid_date_or_price_params_return_400[max_price-12.34.56] PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.1-final-0 _______________
+
+Name                                            Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------
+accounts\__init__.py                                0      0   100%
+accounts\apps.py                                    4      0   100%
+accounts\serializers.py                            31      1    97%   24
+accounts\services.py                               26      0   100%
+accounts\tests\test_auth.py                       129      1    99%   27
+accounts\urls.py                                    3      0   100%
+accounts\views.py                                  29      0   100%
+bookings\__init__.py                                0      0   100%
+bookings\apps.py                                    4      0   100%
+bookings\migrations\0001_initial.py                 7      0   100%
+bookings\migrations\__init__.py                     0      0   100%
+bookings\models.py                                 17      1    94%   37
+bookings\serializers.py                            21      0   100%
+bookings\services.py                               46      0   100%
+bookings\tests\test_booking_and_seats.py          144      0   100%
+bookings\tests\test_my_bookings_and_cancel.py     164      1    99%   24
+bookings\urls.py                                    3      0   100%
+bookings\views.py                                  29      0   100%
+config\__init__.py                                  0      0   100%
+config\settings.py                                 21      0   100%
+config\urls.py                                      3      0   100%
+config\wsgi.py                                      4      4     0%   1-7
+events\__init__.py                                  0      0   100%
+events\apps.py                                      4      0   100%
+events\management\__init__.py                       0      0   100%
+events\management\commands\__init__.py              0      0   100%
+events\management\commands\seed_data.py            28     28     0%   1-112
+events\migrations\0001_initial.py                   5      0   100%
+events\migrations\__init__.py                       0      0   100%
+events\models.py                                   20      1    95%   27
+events\permissions.py                               7      1    86%   10
+events\serializers.py                              24      1    96%   28
+events\services.py                                 98      3    97%   57-59
+events\tests\conftest.py                           31      0   100%
+events\tests\test_events_crud.py                  161      2    99%   21, 31
+events\tests\test_events_search.py                105      1    99%   17
+events\urls.py                                      3      0   100%
+events\views.py                                    65      4    94%   63, 67-68, 84
+manage.py                                          11     11     0%   2-20
+-----------------------------------------------------------------------------
+TOTAL                                            1247     60    95%
+======================= 95 passed in 179.78s (0:02:59) ========================
