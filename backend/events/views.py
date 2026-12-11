@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from events.permissions import IsAdminRole
-from events.serializers import EventSerializer
+from events.serializers import AddSeatsSerializer, EventSerializer
 from events.services import EventService
 
 
@@ -89,3 +89,20 @@ class EventDetailView(BaseEventAPIView):
         event = service.get_event(pk)
         service.delete_event(event)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class EventAddSeatsView(BaseEventAPIView):
+    """Add seats to an existing event (admin only)."""
+
+    permission_classes = [IsAuthenticated, IsAdminRole]
+    input_serializer_class = AddSeatsSerializer
+
+    def post(self, request: Request, pk: int) -> Response:
+        """Atomically increment available seats for the specified event."""
+        serializer = self.input_serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        event = self.get_service().add_seats(
+            event_id=pk,
+            seats=serializer.validated_data["seats"],
+        )
+        return Response(self.serializer_class(event).data, status=status.HTTP_200_OK)

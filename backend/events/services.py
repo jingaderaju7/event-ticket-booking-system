@@ -154,6 +154,14 @@ class EventService:
         return event
 
     @transaction.atomic
+    def add_seats(self, event_id: int, seats: int) -> Event:
+        """Atomically increase available seats for an event using row-level locking."""
+        event = get_object_or_404(self._model.objects.select_for_update(), pk=event_id)
+        event.seats_available += seats
+        event.save(update_fields=["seats_available", "updated_at"])
+        return event
+
+    @transaction.atomic
     def delete_event(self, event: Event) -> None:
         """Delete the given Event instance."""
         event.delete()
