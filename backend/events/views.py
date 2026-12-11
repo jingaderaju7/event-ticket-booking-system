@@ -34,6 +34,19 @@ class EventListCreateView(APIView):
         return Response(self.serializer_class(event).data, status=status.HTTP_201_CREATED)
 
 
+class EventSearchView(APIView):
+    """Search and filter upcoming events for authenticated users."""
+
+    permission_classes = [IsAuthenticated]
+    serializer_class = EventSerializer
+    service_class = EventService
+
+    def get(self, request):
+        events = self.service_class().search_events(request.query_params)
+        serializer = self.serializer_class(events, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
 class EventDetailView(APIView):
     """Handle retrieving, updating, and deleting a single event."""
 
