@@ -2,21 +2,11 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
+import AdminPage from "./pages/AdminPage";
 import EventsDashboard from "./pages/EventsDashboard";
 import LoginPage from "./pages/LoginPage";
 import MyBookingsPage from "./pages/MyBookingsPage";
 import RegisterPage from "./pages/RegisterPage";
-
-function PlaceholderPage({ title, description }) {
-  return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-        <p className="mt-2 text-sm text-slate-600">{description}</p>
-      </div>
-    </main>
-  );
-}
 
 export default function App() {
   return (
@@ -34,15 +24,7 @@ export default function App() {
             </Route>
 
             <Route element={<ProtectedRoute requireAdmin />}>
-              <Route
-                path="/admin"
-                element={
-                  <PlaceholderPage
-                    title="Admin Panel"
-                    description="Create, update, delete events, and manage seat inventory."
-                  />
-                }
-              />
+              <Route path="/admin" element={<AdminPage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
