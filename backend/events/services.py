@@ -4,7 +4,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from django.db import transaction
-from django.db.models import QuerySet
+from django.db.models import ProtectedError, QuerySet
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
@@ -163,5 +163,10 @@ class EventService:
 
     @transaction.atomic
     def delete_event(self, event: Event) -> None:
-        """Delete the given Event instance."""
-        event.delete()
+        """Delete the given Event instance, converting ProtectedError into ValidationError."""
+        try:
+            event.delete()
+        except ProtectedError as exc:
+            raise ValidationError(
+                {"detail": "Cannot delete this event because it has existing bookings."}
+            ) from exc

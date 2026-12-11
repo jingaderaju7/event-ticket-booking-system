@@ -279,3 +279,19 @@ class TestDeleteEvent:
 
         assert response.status_code == status.HTTP_403_FORBIDDEN
         assert Event.objects.filter(id=upcoming_event.id).exists()
+
+    def test_delete_event_raising_protected_error_returns_400(
+        self, monkeypatch, admin_client, upcoming_event
+    ):
+        from django.db.models import ProtectedError
+
+        def raise_protected(*args, **kwargs):
+            raise ProtectedError("Protected by bookings", set())
+
+        monkeypatch.setattr(Event, "delete", raise_protected)
+
+        response = admin_client.delete(event_detail_url(upcoming_event.id))
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert "bookings" in str(response.data).lower()
+        assert Event.objects.filter(id=upcoming_event.id).exists()
